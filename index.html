@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shape of a Story - Vonnegut Style</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+    <script src="sketch.js"></script>
+    <style>
+      :root {
+        --bg: #f7f7fb;
+        --panel: #ffffff;
+        --panel-2: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #2563eb;
+        --accent-2: #0ea5e9;
+        --danger: #b91c1c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 600px at 50% -100px, #ffffff 30%, var(--bg) 60%);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .container {
+        width: 100%;
+        max-width: 980px;
+        padding: 24px 16px 40px;
+      }
+      h1 {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        margin: 8px 0 16px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid rgba(2, 6, 23, 0.08);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(2,6,23,0.06);
+        padding: 16px;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 10px;
+        align-items: center;
+      }
+      input, button {
+        font-size: 1rem;
+        border-radius: 10px;
+        border: 1px solid rgba(2,6,23,0.12);
+        background: #ffffff;
+        color: var(--text);
+      }
+      input {
+        padding: 12px 14px;
+        width: 100%;
+        outline: none;
+      }
+      input::placeholder { color: var(--muted); }
+      button {
+        padding: 12px 14px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border: none;
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.06s ease, filter 0.2s ease;
+      }
+      button:hover { filter: brightness(1.05); }
+      button:active { transform: translateY(1px); }
+      button[disabled] { opacity: 0.7; cursor: not-allowed; }
+      #canvas-container { margin-top: 16px; }
+      #llm-section { margin-top: 12px; }
+      #llm-question { color: var(--muted); }
+      #character-choices button {
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid rgba(2,6,23,0.12);
+      }
+      .toolbar {
+        display: flex; gap: 10px; margin-top: 10px;
+      }
+      .subtle-btn {
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid rgba(2,6,23,0.12);
+      }
+      .spinner {
+        display: inline-block;
+        width: 18px; height: 18px;
+        border: 2px solid rgba(15,23,42,0.15);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        vertical-align: middle;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      #error {
+        max-width: 980px;
+        color: var(--danger);
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: rgba(185,28,28,0.08);
+        border-radius: 10px;
+        border: 1px solid rgba(185,28,28,0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📖 Shape of a Story</h1>
+      <div class="panel">
+        <div class="controls">
+          <input id="storyInput" type="text" placeholder="Enter a story name..." />
+          <button id="generateBtn"><span class="btn-label">Generate Story Arc</span></button>
+          <button id="saveBtn" class="subtle-btn">Save PNG</button>
+        </div>
+        <div id="llm-section">
+          <div id="llm-question"></div>
+          <div id="character-choices" style="display:flex; flex-wrap:wrap; gap: 8px; margin-top: 0.5rem;"></div>
+        </div>
+        <div id="canvas-container"></div>
+      </div>
+      <div id="error" style="display:none;"></div>
+    </div>
+  </body>
+</html>
