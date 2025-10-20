@@ -54,3 +54,4 @@ Then start the server (e.g., `node server.js`).
 - `.gitignore` excludes `.env` so secrets are not committed.
 - Rotate any previously committed keys.
 # shapeofstories
+# shapeofstories
