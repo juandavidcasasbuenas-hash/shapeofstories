@@ -110,6 +110,35 @@
         border-radius: 10px;
         border: 1px solid rgba(185,28,28,0.2);
       }
+      #analysis-visual, #character-loading-visual {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 12px;
+        margin-top: 16px;
+      }
+      #analysis-text, #character-loading-text {
+        font-size: 18px;
+        color: var(--text);
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .analysis-dots {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin: 0 4px;
+        animation: analysisPulse 1.4s ease-in-out infinite both;
+      }
+      .analysis-dots:nth-child(1) { animation-delay: -0.32s; }
+      .analysis-dots:nth-child(2) { animation-delay: -0.16s; }
+      .analysis-dots:nth-child(3) { animation-delay: 0s; }
+      @keyframes analysisPulse {
+        0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+        40% { transform: scale(1.2); opacity: 1; }
+      }
     </style>
   </head>
   <body>
@@ -124,6 +153,22 @@
         <div id="llm-section">
           <div id="llm-question"></div>
           <div id="character-choices" style="display:flex; flex-wrap:wrap; gap: 8px; margin-top: 0.5rem;"></div>
+        </div>
+        <div id="analysis-visual" style="display:none;">
+          <div id="analysis-text">Identifying characters for your story...</div>
+          <div>
+            <span class="analysis-dots"></span>
+            <span class="analysis-dots"></span>
+            <span class="analysis-dots"></span>
+          </div>
+        </div>
+        <div id="character-loading-visual" style="display:none;">
+          <div id="character-loading-text">Drawing character arc...</div>
+          <div>
+            <span class="analysis-dots"></span>
+            <span class="analysis-dots"></span>
+            <span class="analysis-dots"></span>
+          </div>
         </div>
         <div id="canvas-container"></div>
       </div>
